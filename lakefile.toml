@@ -1,0 +1,21 @@
+name = "marmor_path_intersecting_families"
+keywords = ["math"]
+defaultTargets = ["Statement", "Proof"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Statement"
+roots = ["MarmorPathFamilies.Statement"]
+
+[[lean_lib]]
+name = "Proof"
+roots = ["MarmorPathFamilies.Proof"]

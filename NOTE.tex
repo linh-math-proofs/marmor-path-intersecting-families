@@ -1,0 +1,344 @@
+\documentclass[reqno]{amsart}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\setlist{topsep=3pt,itemsep=2pt,parsep=0pt}
+\hypersetup{
+  pdftitle={Extremal Uniform (l1, l2)-Intersecting Families Have l1 = l2 Unless n = 5},
+  pdfauthor={Linh V. H. Le}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title[Extremal Uniform $(\ell_1,\ell_2)$-Intersecting Families]{Extremal Uniform $(\ell_1, \ell_2)$-Intersecting Families\\Have $\ell_1 = \ell_2$ Unless $n = 5$}
+\author{Linh V. H. Le}
+\email{vhlinhle@gmail.com}
+\date{December 2026}
+\subjclass[2020]{05D05, 05B05, 15A45}
+
+\begin{document}
+
+\begin{abstract}
+In \emph{Tight lower bound for pattern avoidance and symmetric functions} (\emph{Israel J.\ Math.} 270, 2025, 337--356; \texttt{arXiv:2210.11858v2}, Section~5.1), Marmor proved that every $k$-uniform $(\ell_1, \ell_2)$-intersecting family of $m$ distinct subsets of $[n]$ satisfies $m \le n$ (Theorem~1.7) and asked in Question~5.1 whether an extremal ($m = n$) uniform $(\ell_1, \ell_2)$-intersecting family with $\ell_1 \ne \ell_2$ exists for $n \ne 5$. We answer Question~5.1 in the negative by proving that for every integer $n \ge 3$ with $n \ne 5$, every extremal $k$-uniform $(\ell_1, \ell_2)$-intersecting family of $n$ distinct subsets of $[n]$ satisfies $\ell_1 = \ell_2$.
+\end{abstract}
+
+\maketitle
+
+\section{Definitions and main result}
+
+For a positive integer $n$, write $[n] := \{1, \dots, n\}$. Following Marmor~\cite[Definition~1.5]{Mar25}, an indexed family $\mathcal{F} = (A_1, \dots, A_m)$ of $m$ subsets of $[n]$ is \emph{$k$-uniform} if $|A_i| = k$ for all $i \in [m]$, and \emph{$(\ell_1, \ell_2)$-intersecting} (for nonnegative integers $\ell_1, \ell_2$) if for all distinct $i, j \in [m]$,
+\[
+  |A_i \cap A_j| =
+  \begin{cases}
+    \ell_1 & \text{if } |i - j| = 1, \\
+    \ell_2 & \text{if } |i - j| \ge 2.
+  \end{cases}
+\]
+By Marmor~\cite[Theorem~1.7]{Mar25}, every $k$-uniform $(\ell_1, \ell_2)$-intersecting family of $m$ pairwise distinct subsets of $[n]$ satisfies $m \le n$. Such a family is called \emph{extremal} when $m = n$.
+
+In~\cite[Section~5.1]{Mar25}, Marmor noted that extremal families with $\ell_1 = \ell_2$ are symmetric block designs, exhibited the $2$-uniform $(0, 1)$-intersecting extremal family
+\[
+  \mathcal{F}_5 = \bigl(\{1, 2\},\, \{3, 4\},\, \{1, 5\},\, \{2, 3\},\, \{1, 4\}\bigr)
+\]
+at $n = 5$ (along with its element permutations and set complements), reported that a computer search for $n \le 16$ found no other extremal family with $\ell_1 \ne \ell_2$, and posed Question~5.1: whether an extremal uniform $(\ell_1, \ell_2)$-intersecting family with $\ell_1 \ne \ell_2$ exists for $n \ne 5$. (Here ``family'' in Question~5.1 means an extremal family $m = n$, as framed in the preceding paragraph of~\cite[Section~5.1]{Mar25}; without $m = n$, $(\{1,2\},\{3,4\},\{1,5\}) \subseteq [n]$ is $2$-uniform and $(0,1)$-intersecting for every $n \ge 5$. Moreover, $n \ge 3$ is required so that pairs with $|i - j| = 1$ and $|i - j| \ge 2$ both exist and determine $\ell_1 = |A_1 \cap A_2|$ and $\ell_2 = |A_1 \cap A_3|$; for $n \le 2$, no pair has $|i - j| \ge 2$ and $\ell_2$ is unconstrained.)
+
+For $n \ge 1$ and $\alpha \in \mathbb{Q}$, let $A(P_n) \in \{0, 1\}^{n \times n}$ denote the adjacency matrix of the path $P_n$ on $[n]$, with $A(P_n)_{i,j} = 1$ if $|i - j| = 1$ and $0$ otherwise, and let $M_n(\alpha) := I_n + \alpha A(P_n)$ as in~\cite[Lemma~3.3]{Mar25}.
+
+\begin{theorem}\label{thm:main}
+Let $n \ge 3$ be an integer with $n \ne 5$, and let $k, \ell_1, \ell_2 \ge 0$ be integers. If $(A_1, \dots, A_n)$ is an extremal $k$-uniform $(\ell_1, \ell_2)$-intersecting family of $n$ pairwise distinct subsets of $[n]$, then $\ell_1 = \ell_2$.
+\end{theorem}
+
+\section{Parameter bounds and the Gram inequality}
+
+\begin{lemma}[Exclusion of $n = 3$ and parameter bounds]\label{lem:params}
+Let $n \ge 3$ and let $(A_1, \dots, A_n)$ be an extremal $k$-uniform $(\ell_1, \ell_2)$-intersecting family of $n$ pairwise distinct subsets of $[n]$ with $\ell_1 \ne \ell_2$. Set $a := k - \ell_2 \in \mathbb{Z}$ and $d := \ell_1 - \ell_2 \in \mathbb{Z} \setminus \{0\}$. Then $n \ge 4$, and
+\[
+  a \ge 1, \qquad 2a \le n, \qquad 2(a - d) \le n, \qquad -a \le d, \qquad 2d \le a.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose first that $n = 3$. Since $A_1, A_2, A_3$ are three distinct $k$-subsets of $[3]$, we have $\binom{3}{k} \ge 3$, which forces $k \in \{1, 2\}$ (since $\binom{3}{0} = \binom{3}{3} = 1$ and $\binom{3}{k} = 0$ for $k > 3$). If $k = 1$, then $A_1, A_2, A_3$ are distinct singletons, so $|A_i \cap A_j| = 0$ for all $1 \le i < j \le 3$, giving $\ell_1 = |A_1 \cap A_2| = 0 = |A_1 \cap A_3| = \ell_2$, against $\ell_1 \ne \ell_2$. If $k = 2$, then for every pair $1 \le i < j \le 3$, inclusion--exclusion gives $3 \ge |A_i \cup A_j| = |A_i| + |A_j| - |A_i \cap A_j| = 4 - |A_i \cap A_j|$, so $|A_i \cap A_j| \ge 1$; on the other hand, if $|A_i \cap A_j| \ge 2$, then $A_i \cap A_j \subseteq A_i$ and $|A_i| = 2$ imply $A_i \cap A_j = A_i$, and $A_i \cap A_j \subseteq A_j$ and $|A_j| = 2$ imply $A_i \cap A_j = A_j$, contradicting $A_i \ne A_j$. Thus $|A_i \cap A_j| = 1$ for all $1 \le i < j \le 3$, giving $\ell_1 = \ell_2 = 1$, again a contradiction. Hence $n \ge 4$.
+
+Since $|1 - 3| = 2 \ge 2$, we have $\ell_2 = |A_1 \cap A_3|$. Because $A_1 \cap A_3 \subseteq A_1$ and $|A_1| = k$, we have $\ell_2 \le k$. If $\ell_2 = k$, then $A_1 \cap A_3 \subseteq A_1$ with $|A_1 \cap A_3| = |A_1|$ forces $A_1 \cap A_3 = A_1$, while $A_1 \cap A_3 \subseteq A_3$ with $|A_1 \cap A_3| = |A_3|$ forces $A_1 \cap A_3 = A_3$, contradicting $A_1 \ne A_3$. Thus $\ell_2 \le k - 1$, so $a = k - \ell_2 \ge 1$.
+
+Because $A_1 \cup A_3 \subseteq [n]$ and $\ell_2 \ge 0$, inclusion--exclusion gives
+\[
+  n \ge |A_1 \cup A_3| = |A_1| + |A_3| - |A_1 \cap A_3| = 2k - \ell_2 = 2(k - \ell_2) + \ell_2 \ge 2a.
+\]
+Because $A_1 \cup A_2 \subseteq [n]$, $|A_1 \cap A_2| = \ell_1$, and $\ell_1 \ge 0$, inclusion--exclusion gives
+\[
+  n \ge |A_1 \cup A_2| = |A_1| + |A_2| - |A_1 \cap A_2| = 2k - \ell_1 = 2(k - \ell_1) + \ell_1 \ge 2(k - \ell_1) = 2(a - d).
+\]
+
+Since $n \ge 4$, the set $A_4$ belongs to the family, with $|A_1 \cap A_4| = \ell_2$, $|A_2 \cap A_4| = \ell_2$, and $|A_1 \cap A_2| = \ell_1$. Because $(A_1 \cap A_4) \cup (A_2 \cap A_4) \subseteq A_4$ and $(A_1 \cap A_4) \cap (A_2 \cap A_4) = A_1 \cap A_2 \cap A_4 \subseteq A_1 \cap A_2$, we obtain
+\[
+  k = |A_4| \ge |(A_1 \cap A_4) \cup (A_2 \cap A_4)| = |A_1 \cap A_4| + |A_2 \cap A_4| - |A_1 \cap A_2 \cap A_4| \ge 2\ell_2 - \ell_1,
+\]
+which rearranges to $-a = \ell_2 - k \le \ell_1 - \ell_2 = d$ (Observation~3.1 of~\cite{Mar25}). Finally, inside $A_2$, we have $|A_1 \cap A_2| = \ell_1$, $|A_3 \cap A_2| = \ell_1$, and $|A_1 \cap A_3| = \ell_2$. Because $(A_1 \cap A_2) \cup (A_3 \cap A_2) \subseteq A_2$ and $(A_1 \cap A_2) \cap (A_3 \cap A_2) = A_1 \cap A_2 \cap A_3 \subseteq A_1 \cap A_3$, we obtain
+\[
+  k = |A_2| \ge |(A_1 \cap A_2) \cup (A_3 \cap A_2)| = |A_1 \cap A_2| + |A_3 \cap A_2| - |A_1 \cap A_2 \cap A_3| \ge 2\ell_1 - \ell_2,
+\]
+which rearranges to $2d = 2(\ell_1 - \ell_2) \le k - \ell_2 = a$.
+\end{proof}
+
+\begin{lemma}[Integer Gram inequality]\label{lem:gram}
+Under the hypotheses and notation of Lemma~\ref{lem:params}, every vector $v = (v_1, \dots, v_n) \in \mathbb{Z}^n$ satisfying $\sum_{i=1}^n v_i = 0$ obeys
+\[
+  0 \le a \sum_{i=1}^n v_i^2 + 2d \sum_{i=1}^{n-1} v_i v_{i+1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\mathbf{1}_{x \in S} \in \{0, 1\}$ for the indicator of $x \in S$. Expanding the sum of integer squares over $x \in [n]$ gives
+\[
+  0 \le \sum_{x=1}^n \Bigl(\sum_{i=1}^n \mathbf{1}_{x \in A_i} v_i\Bigr)^2
+    = \sum_{x=1}^n \sum_{i=1}^n \sum_{j=1}^n \mathbf{1}_{x \in A_i \cap A_j} v_i v_j
+    = \sum_{i=1}^n \sum_{j=1}^n |A_i \cap A_j|\, v_i v_j.
+\]
+For all $i, j \in [n]$, we have $|A_i \cap A_j| = \ell_2 + a \delta_{i,j} + d A(P_n)_{i,j}$: when $i = j$, the right-hand side is $\ell_2 + a = k = |A_i|$; when $|i - j| = 1$, it is $\ell_2 + d = \ell_1$; and when $|i - j| \ge 2$, it is $\ell_2$. Moreover, the set $\{(i, j) \in [n]^2 : |i - j| = 1\}$ is the disjoint union of $\{(i, i + 1) : 1 \le i \le n - 1\}$ and $\{(i + 1, i) : 1 \le i \le n - 1\}$. Substituting these into the double sum gives
+\[
+  \sum_{i=1}^n \sum_{j=1}^n |A_i \cap A_j|\, v_i v_j
+    = \ell_2 \Bigl(\sum_{i=1}^n v_i\Bigr)^2 + a \sum_{i=1}^n v_i^2 + d \sum_{i=1}^{n-1} v_i v_{i+1} + d \sum_{i=1}^{n-1} v_{i+1} v_i.
+\]
+Since $\sum_{i=1}^n v_i = 0$ and $v_{i+1} v_i = v_i v_{i+1}$, the inequality follows.
+\end{proof}
+
+\section{The large-ratio regime \texorpdfstring{$2|d| > a$}{2|d| > a}}
+
+\begin{lemma}[Centered even power sums]\label{lem:powers}
+For every integer $m \ge 1$, set $u_i := 2i - (m + 1)$ for $1 \le i \le m$, and write $S_{2r}(m) := \sum_{i=1}^m u_i^{2r}$. Then
+\[
+  S_2(m) = \frac{m(m^2 - 1)}{3}, \qquad
+  S_4(m) = \frac{m(m^2 - 1)(3m^2 - 7)}{15}, \qquad
+  S_6(m) = \frac{m(m^2 - 1)(3m^4 - 18m^2 + 31)}{21}.
+\]
+\end{lemma}
+
+\begin{proof}
+Observe that $u_i + 1 = 2i - m$ and $u_i - 1 = 2(i - 1) - m$. For each integer $r \ge 1$, the telescoping sum $\sum_{i=1}^m \bigl[(2i - m)^{2r+1} - (2(i - 1) - m)^{2r+1}\bigr]$ evaluates to $m^{2r+1} - (-m)^{2r+1} = 2m^{2r+1}$. Expanding $(u_i + 1)^{2r+1} - (u_i - 1)^{2r+1}$ for $r = 1, 2, 3$ yields
+\begin{align}
+  \sum_{i=1}^m (6 u_i^2 + 2) &= 2m^3, \label{eq:p2}\\
+  \sum_{i=1}^m (10 u_i^4 + 20 u_i^2 + 2) &= 2m^5, \label{eq:p4}\\
+  \sum_{i=1}^m (14 u_i^6 + 70 u_i^4 + 42 u_i^2 + 2) &= 2m^7. \label{eq:p6}
+\end{align}
+From~\eqref{eq:p2}, $6 S_2(m) = 2m^3 - 2m = 2m(m^2 - 1)$, giving $S_2(m)$. Substituting $S_2(m)$ into~\eqref{eq:p4} gives
+\[
+  10 S_4(m) = 2m^5 - \frac{20}{3}m(m^2 - 1) - 2m = \frac{2m(3m^4 - 10m^2 + 7)}{3} = \frac{2m(m^2 - 1)(3m^2 - 7)}{3},
+\]
+giving $S_4(m)$. Substituting $S_4(m)$ and $S_2(m)$ into~\eqref{eq:p6} and using $m^6 - 1 = (m^2 - 1)(m^4 + m^2 + 1)$ gives
+\[
+  14 S_6(m) = 2m(m^6 - 1) - \frac{14}{3}m(m^2 - 1)(3m^2 - 7) - 14m(m^2 - 1) = \frac{2m(m^2 - 1)(3m^4 - 18m^2 + 31)}{3},
+\]
+since $3(m^4 + m^2 + 1) - 7(3m^2 - 7) - 21 = 3m^4 - 18m^2 + 31$. Dividing by $14$ gives $S_6(m)$.
+\end{proof}
+
+\begin{lemma}[Moments of the cubic test vector]\label{lem:cubic}
+For every integer $n \ge 2$, define $v_i := i(n + 1 - i)(n + 1 - 2i)$ for $1 \le i \le n$, and put $P(n) := (n - 1)n(n + 1)(n + 2)(n + 3)$. Then $\sum_{i=1}^n v_i = 0$, and
+\[
+  210 \sum_{i=1}^n v_i^2 = P(n)(n^2 + 2n + 6), \qquad
+  420 \sum_{i=1}^{n-1} v_i v_{i+1} = P(n)(2n^2 + 4n - 30).
+\]
+\end{lemma}
+
+\begin{proof}
+For $1 \le i \le n$, we have $v_{n+1-i} = (n + 1 - i)i(2i - n - 1) = -v_i$. Reindexing the sum via $i \mapsto n + 1 - i$ gives $\sum_{i=1}^n v_i = \sum_{i=1}^n v_{n+1-i} = -\sum_{i=1}^n v_i$, whence $2\sum_{i=1}^n v_i = 0$ and $\sum_{i=1}^n v_i = 0$.
+
+Put $u_i := 2i - (n + 1)$ for $1 \le i \le n$. Since $2i = (n + 1) + u_i$ and $2(n + 1 - i) = (n + 1) - u_i$, we have $4v_i = -u_i\bigl((n + 1)^2 - u_i^2\bigr)$, so $16 v_i^2 = u_i^6 - 2(n + 1)^2 u_i^4 + (n + 1)^4 u_i^2$. Applying Lemma~\ref{lem:powers} at $m = n$ yields
+\begin{align*}
+  16 \cdot 105 \sum_{i=1}^n v_i^2
+    &= 105 S_6(n) - 210(n + 1)^2 S_4(n) + 105(n + 1)^4 S_2(n) \\
+    &= (n - 1)n(n + 1)\bigl[5(3n^4 - 18n^2 + 31) - 14(n + 1)^2(3n^2 - 7) + 35(n + 1)^4\bigr] \\
+    &= (n - 1)n(n + 1)(8n^4 + 56n^3 + 176n^2 + 336n + 288) \\
+    &= 8 P(n)(n^2 + 2n + 6),
+\end{align*}
+and dividing by $8$ gives $210 \sum_{i=1}^n v_i^2 = P(n)(n^2 + 2n + 6)$.
+
+Next, for $1 \le i \le n - 1$, set $w_i := 2i - n = 2i - ((n - 1) + 1)$. Direct expansion gives
+\[
+  v_{i+1} - v_i = (i + 1)(n - i)(n - 1 - 2i) - i(n + 1 - i)(n + 1 - 2i) = 6i^2 - 6in + n^2 - n.
+\]
+Since $w_i^2 = 4i^2 - 4in + n^2$, we have $2(v_{i+1} - v_i) = 3w_i^2 - n(n + 2)$. Applying Lemma~\ref{lem:powers} at $m = n - 1$ (where $m(m^2 - 1) = (n - 2)(n - 1)n$ and $3m^2 - 7 = 3n^2 - 6n - 4$) gives
+\begin{align*}
+  20 \sum_{i=1}^{n-1} (v_{i+1} - v_i)^2
+    &= 5\bigl(9 S_4(n - 1) - 6n(n + 2) S_2(n - 1) + n^2(n + 2)^2(n - 1)\bigr) \\
+    &= (n - 1)n\bigl[3(n - 2)(3n^2 - 6n - 4) - 10n(n - 2)(n + 2) + 5n(n + 2)^2\bigr] \\
+    &= (n - 1)n(4n^3 - 16n^2 + 84n + 24) = 4(n - 1)n(n^3 - 4n^2 + 21n + 6).
+\end{align*}
+Summing $2 v_i v_{i+1} = v_i^2 + v_{i+1}^2 - (v_{i+1} - v_i)^2$ over $1 \le i \le n - 1$ and using $\sum_{i=1}^{n-1}(v_i^2 + v_{i+1}^2) = 2\sum_{i=1}^n v_i^2 - v_1^2 - v_n^2$ gives
+\[
+  2 \sum_{i=1}^{n-1} v_i v_{i+1} = 2 \sum_{i=1}^n v_i^2 - v_1^2 - v_n^2 - \sum_{i=1}^{n-1} (v_{i+1} - v_i)^2.
+\]
+Because $v_1 = n(n - 1)$ and $v_n = -n(n - 1)$, multiplying by $210$ and factoring out $(n - 1)n$ gives
+\begin{align*}
+  420 \sum_{i=1}^{n-1} v_i v_{i+1}
+    &= (n - 1)n\bigl[2(n + 1)(n + 2)(n + 3)(n^2 + 2n + 6) - 420(n - 1)n - 42(n^3 - 4n^2 + 21n + 6)\bigr] \\
+    &= (n - 1)n\bigl[2(n^5 + 8n^4 + 29n^3 + 64n^2 + 78n + 36) \\
+    &\qquad - (420n^2 - 420n) - (42n^3 - 168n^2 + 882n + 252)\bigr] \\
+    &= (n - 1)n(2n^5 + 16n^4 + 16n^3 - 124n^2 - 306n - 180) \\
+    &= P(n)(2n^2 + 4n - 30).\qedhere
+\end{align*}
+\end{proof}
+
+\begin{proposition}[No exceptional family in the large-ratio regime]\label{prop:large}
+Let $n \ge 3$ with $n \ne 5$. No extremal $k$-uniform $(\ell_1, \ell_2)$-intersecting family of $n$ pairwise distinct subsets of $[n]$ with $\ell_1 \ne \ell_2$ satisfies $2|\ell_1 - \ell_2| > k - \ell_2$.
+\end{proposition}
+
+\begin{proof}
+Suppose such a family exists, and put $a := k - \ell_2$ and $d := \ell_1 - \ell_2 \ne 0$. By Lemma~\ref{lem:params}, $n \ge 4$, $a \ge 1$, $2(a - d) \le n$, and $2d \le a$. Since $2|d| > a$ and $2d \le a$, we must have $d < 0$. Set $b := -d \ge 1$; then $2b = 2|d| \ge a + 1$ and $2(a + b) = 2(a - d) \le n$, which imply $3a + 1 \le 2a + 2b \le n$.
+
+\emph{Case $n = 4$.} From $a \ge 1$ and $3a + 1 \le 4$ we get $a = 1$, and from $2b \ge 2$ and $2(1 + b) \le 4$ we get $b = 1$. Thus $k - \ell_2 = 1$ and $\ell_2 - \ell_1 = 1$, so $k = \ell_1 + 2$ and $\ell_2 = \ell_1 + 1$. Since $4 \ge |A_1 \cup A_2| = 2k - \ell_1 = \ell_1 + 4$ and $\ell_1 \ge 0$, we obtain $(k, \ell_1, \ell_2) = (2, 0, 1)$. Then $|A_1 \cup A_3| = |A_1| + |A_3| - |A_1 \cap A_3| = 2 + 2 - 1 = 3$, while $|(A_1 \cup A_3) \cap A_2| \le |A_1 \cap A_2| + |A_3 \cap A_2| = 0 + 0 = 0$, so $|(A_1 \cup A_3) \cap A_2| = 0$. Consequently, $|(A_1 \cup A_3) \cup A_2| = |A_1 \cup A_3| + |A_2| = 3 + 2 = 5 > 4 = |[4]|$, a contradiction.
+
+\emph{Case $n \ge 6$ ($n \ne 5$ by hypothesis).} Let $v \in \mathbb{Z}^n$ be the vector of Lemma~\ref{lem:cubic}. Since $\sum_{i=1}^n v_i = 0$, Lemmas~\ref{lem:gram} and~\ref{lem:cubic} yield
+\begin{equation}\label{eq:cubic-nonneg}
+  0 \le 420\Bigl(a \sum_{i=1}^n v_i^2 - 2b \sum_{i=1}^{n-1} v_i v_{i+1}\Bigr)
+    = P(n)\bigl(2a(n^2 + 2n + 6) - 2b(2n^2 + 4n - 30)\bigr),
+\end{equation}
+with $P(n) = (n - 1)n(n + 1)(n + 2)(n + 3) > 0$. Because $2n^2 + 4n - 30 = 2(n - 6)^2 + 28(n - 6) + 66 > 0$ for all $n \ge 6$ and $2b \ge a + 1$, we have
+\[
+  2a(n^2 + 2n + 6) - 2b(2n^2 + 4n - 30)
+    \le 2a(n^2 + 2n + 6) - (a + 1)(2n^2 + 4n - 30)
+    = 42a - (2n^2 + 4n - 30).
+\]
+If $n = 6$, then $a \ge 1$ and $3a + 1 \le 6$ force $a = 1$, giving $42a - (2n^2 + 4n - 30) = 42 - 66 = -24 < 0$. If $n \ge 7$, then $3a + 1 \le n$ gives $42a \le 14(n - 1)$, so
+\[
+  42a - (2n^2 + 4n - 30) \le 14(n - 1) - (2n^2 + 4n - 30) = -2(n - 7)^2 - 18(n - 7) - 12 < 0.
+\]
+In both subcases the right-hand side of~\eqref{eq:cubic-nonneg} is strictly negative, a contradiction.
+\end{proof}
+
+\section{The small-ratio regime \texorpdfstring{$2|d| \le a$}{2|d| <= a} and proof of Theorem~\ref{thm:main}}
+
+Equip $\mathbb{Q}^n$ with the inner product $\langle u, w \rangle := \sum_{i=1}^n u_i w_i$, and write $\mathbf{1} := (1, \dots, 1)^\top \in \mathbb{Q}^n$.
+
+\begin{lemma}[Tridiagonal system and boundary-defect identity]\label{lem:tridiag-sys}
+Let $n \ge 3$ and let $(A_1, \dots, A_n)$ be an extremal $k$-uniform $(\ell_1, \ell_2)$-intersecting family of $n$ pairwise distinct subsets of $[n]$ with $a := k - \ell_2 \ge 1$, $d := \ell_1 - \ell_2 \ne 0$, and $2|d| \le a$. Put $\alpha := d/a \in \mathbb{Q}$ and $T := a I_n + d A(P_n) = a M_n(\alpha) \in \mathbb{Q}^{n \times n}$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\langle z, T z \rangle > 0$ for every $z \in \mathbb{Q}^n \setminus \{0\}$; hence $T$ and $M_n(\alpha)$ are invertible on $\mathbb{Q}^n$, there is a unique vector $y \in \mathbb{Q}^n$ satisfying $T y = \mathbf{1}$ \textup{(}equivalently, $M_n(\alpha)(a y) = \mathbf{1}$\textup{)}, and $S := \sum_{i=1}^n y_i > 0$.
+\item $y_n = y_1$ and $(a + 2d)S - 2d y_1 = n$.
+\item $(k^2 - n\ell_2)S = n$, and therefore
+\begin{equation}\label{eq:defect}
+  m_{\mathbb{Z}} \cdot S = 2d y_1, \qquad \text{where } m_{\mathbb{Z}} := (a + 2d) - (k^2 - n\ell_2) \in \mathbb{Z}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Set $s := 1$ if $d > 0$ and $s := -1$ if $d < 0$, so $s^2 = 1$ and $|d| s = d$. For any $z \in \mathbb{Q}^n$, reindexing $\sum_{i=1}^{n-1} z_{i+1}^2 = \sum_{j=2}^n z_j^2$ gives
+\[
+  z_1^2 + z_n^2 + \sum_{i=1}^{n-1} (z_i + s z_{i+1})^2
+    = z_1^2 + z_n^2 + \sum_{i=1}^{n-1} z_i^2 + \sum_{j=2}^n z_j^2 + 2s \sum_{i=1}^{n-1} z_i z_{i+1}
+    = 2\sum_{i=1}^n z_i^2 + 2s \sum_{i=1}^{n-1} z_i z_{i+1}.
+\]
+Multiplying by $|d|$ and adding $(a - 2|d|)\sum_{i=1}^n z_i^2$ yields
+\[
+  \langle z, T z \rangle
+    = a \sum_{i=1}^n z_i^2 + 2d \sum_{i=1}^{n-1} z_i z_{i+1}
+    = (a - 2|d|)\sum_{i=1}^n z_i^2 + |d|\Bigl(z_1^2 + z_n^2 + \sum_{i=1}^{n-1} (z_i + s z_{i+1})^2\Bigr).
+\]
+Since $a - 2|d| \ge 0$ and $|d| \ge 1 > 0$, we have $\langle z, T z \rangle \ge 0$. Suppose $\langle z, T z \rangle = 0$. Since $|d| > 0$, we must have $z_1^2 = 0$ and $(z_i + s z_{i+1})^2 = 0$ for every $1 \le i \le n - 1$, so $z_1 = 0$ and $z_{i+1} = -s z_i$ for $1 \le i \le n - 1$. We prove $z_i = 0$ for all $1 \le i \le n$ by induction on $i$: the base case $z_1 = 0$ holds, and if $z_i = 0$ for some $1 \le i \le n - 1$, then $z_{i+1} = -s \cdot 0 = 0$. Thus $z = 0$, proving $\langle z, T z \rangle > 0$ for all $z \ne 0$.
+
+Consequently, if $T z = 0$ then $\langle z, T z \rangle = 0$ and $z = 0$. Because $\mathbb{Q}^n$ is finite-dimensional over $\mathbb{Q}$, the injective linear map $z \mapsto T z$ is also surjective, so $T$ (and $M_n(\alpha) = a^{-1} T$) is invertible and $T y = \mathbf{1}$ has a unique solution $y \in \mathbb{Q}^n$. Since $T 0 = 0 \ne \mathbf{1}$, we have $y \ne 0$; because $T$ is symmetric, $S = \langle \mathbf{1}, y \rangle = \langle T y, y \rangle = \langle y, T y \rangle > 0$.
+
+(ii) Define the reversal map $\rho : \mathbb{Q}^n \to \mathbb{Q}^n$ by $(\rho z)_i := z_{n+1-i}$. Since $|(n + 1 - i) - (n + 1 - j)| = |i - j|$, we have $T_{n+1-i, n+1-j} = T_{i,j}$ for all $i, j \in [n]$. Reindexing $j' = n + 1 - j$ gives
+\[
+  (T(\rho z))_i = \sum_{j=1}^n T_{i,j} z_{n+1-j} = \sum_{j'=1}^n T_{n+1-i, j'} z_{j'} = (\rho(T z))_i
+\]
+for every $i \in [n]$. Since $\rho \mathbf{1} = \mathbf{1}$, we obtain $T(\rho y) = \rho(T y) = \rho \mathbf{1} = \mathbf{1} = T y$, so $\rho y = y$ by uniqueness in~(i); in particular, $y_n = (\rho y)_1 = y_1$.
+
+Because $n \ge 3$, we have $1 < n$: row $1$ of $A(P_n)$ has a single $1$ (at column $2$), row $n$ has a single $1$ (at column $n - 1$), and each row $2 \le i \le n - 1$ has two $1$s (at columns $i - 1$ and $i + 1$). Hence $(T \mathbf{1})_1 = a + d$, $(T \mathbf{1})_n = a + d$, and $(T \mathbf{1})_i = a + 2d$ for $2 \le i \le n - 1$. By symmetry of $T$ and $y_n = y_1$,
+\[
+  n = \langle \mathbf{1}, \mathbf{1} \rangle = \langle \mathbf{1}, T y \rangle = \langle T \mathbf{1}, y \rangle = (a + 2d)\sum_{i=1}^n y_i - d(y_1 + y_n) = (a + 2d)S - 2d y_1.
+\]
+
+(iii) Let $B \in \{0, 1\}^{n \times n}$ be the incidence matrix with $B_{i,x} = 1$ if $x \in A_i$ and $0$ otherwise. Uniformity $|A_i| = k$ gives $(B \mathbf{1})_i = \sum_{x=1}^n B_{i,x} = k$, so $B \mathbf{1} = k \mathbf{1}$. For all $i, j \in [n]$, $(B B^\top)_{i,j} = \sum_{x=1}^n B_{i,x} B_{j,x} = |A_i \cap A_j| = T_{i,j} + \ell_2$, i.e., $B B^\top = T + \ell_2 \mathbf{1}\mathbf{1}^\top$. For every $w \in \mathbb{Q}^n \setminus \{0\}$, part~(i) and $\ell_2 \ge 0$ give
+\[
+  \langle B^\top w, B^\top w \rangle = \langle w, B B^\top w \rangle = \langle w, T w \rangle + \ell_2 \Bigl(\sum_{i=1}^n w_i\Bigr)^2 \ge \langle w, T w \rangle > 0,
+\]
+so $w \mapsto B^\top w$ is injective and hence surjective on $\mathbb{Q}^n$. Put $z := k B^\top y - (1 + \ell_2 S)\mathbf{1}$. Since $B B^\top y = T y + \ell_2(\mathbf{1}^\top y)\mathbf{1} = (1 + \ell_2 S)\mathbf{1}$, we have $B z = k(1 + \ell_2 S)\mathbf{1} - (1 + \ell_2 S)k\mathbf{1} = 0$. Pick $c \in \mathbb{Q}^n$ with $B^\top c = z$; then $\langle z, z \rangle = \langle B^\top c, z \rangle = \langle c, B z \rangle = 0$, so $z = 0$ and $k B^\top y = (1 + \ell_2 S)\mathbf{1}$. Taking the inner product with $\mathbf{1}$ and using $\langle \mathbf{1}, B^\top y \rangle = \langle B \mathbf{1}, y \rangle = k S$ yields $k^2 S = n(1 + \ell_2 S)$, or $(k^2 - n\ell_2)S = n$. Subtracting this from $(a + 2d)S - 2d y_1 = n$ gives~\eqref{eq:defect}.
+\end{proof}
+
+\begin{lemma}[Trapping bounds on $y_1$]\label{lem:trap}
+Let $n \ge 3$ be an integer, and let $a, d \in \mathbb{Q}$ satisfy $|d| \ge 1$, $2|d| \le a$, and $2a \le n$. If $y \in \mathbb{Q}^n$ satisfies $(a I_n + d A(P_n))y = \mathbf{1}$ with $S := \sum_{i=1}^n y_i > 0$, $y_n = y_1$, and $(a + 2d)S - 2d y_1 = n$, then
+\[
+  0 < |2d y_1| < S.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $n \ge 3$, writing $(a I_n + d A(P_n))y = \mathbf{1}$ out row by row gives
+\begin{equation}\label{eq:rows}
+  a y_1 + d y_2 = 1, \qquad
+  a y_i + d(y_{i-1} + y_{i+1}) = 1 \;\; (2 \le i \le n - 1), \qquad
+  a y_n + d y_{n-1} = 1.
+\end{equation}
+Set $y_{\min} := \min_{j \in [n]} y_j$ and $y_{\max} := \max_{j \in [n]} y_j$, and let $i_1 \in [n]$ and $i_2 \in [n]$ be the smallest indices in $[n]$ with $y_{i_1} = y_{\min}$ and $y_{i_2} = y_{\max}$, respectively. Thus $y_j \ge y_{\min}$ for all $j \in [n]$ with $y_j > y_{\min}$ for $1 \le j < i_1$, and $y_j \le y_{\max}$ for all $j \in [n]$ with $y_j < y_{\max}$ for $1 \le j < i_2$. Moreover, $y_{\max} > 0$, since $y_{\max} \le 0$ would imply $S = \sum_{j=1}^n y_j \le n y_{\max} \le 0$, contradicting $S > 0$.
+
+\emph{Case 1: $d > 0$ \textup{(}so $d \ge 1$ and $2d \le a \le n/2$\textup{)}.}
+We first show $y_{\min} \ge 0$. Assume for contradiction that $y_{\min} < 0$; then $y_{\min} < 0 < y_{\max}$, so $i_1 \ne i_2$.
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Row $i_1$:} If $i_1 = 1$, then $y_2 \le y_{\max}$ and $d y_{\max} > 0$ give $1 = a y_{\min} + d y_2 \le a y_{\min} + d y_{\max} < a y_{\min} + 2d y_{\max}$. If $i_1 = n$, then $y_{n-1} \le y_{\max}$ and $d y_{\max} > 0$ give $1 = a y_{\min} + d y_{n-1} \le a y_{\min} + d y_{\max} < a y_{\min} + 2d y_{\max}$. If $2 \le i_1 \le n - 1$, then $y_{i_1 - 1} \le y_{\max}$ and $y_{i_1 + 1} \le y_{\max}$ give $1 = a y_{\min} + d(y_{i_1 - 1} + y_{i_1 + 1}) \le a y_{\min} + 2d y_{\max}$; furthermore, when $i_1 < i_2$, we have $1 \le i_1 - 1 < i_2$, so $y_{i_1 - 1} < y_{\max}$ by minimality of $i_2$, giving $1 < a y_{\min} + 2d y_{\max}$. Thus $1 \le a y_{\min} + 2d y_{\max}$ holds in all subcases, strictly whenever $i_1 < i_2$.
+\item \emph{Row $i_2$:} If $i_2 = 1$, then $y_2 \ge y_{\min}$ and $d y_{\min} < 0$ give $1 = a y_{\max} + d y_2 \ge a y_{\max} + d y_{\min} > a y_{\max} + 2d y_{\min}$. If $i_2 = n$, then $y_{n-1} \ge y_{\min}$ and $d y_{\min} < 0$ give $1 = a y_{\max} + d y_{n-1} \ge a y_{\max} + d y_{\min} > a y_{\max} + 2d y_{\min}$. If $2 \le i_2 \le n - 1$, then $y_{i_2 - 1} \ge y_{\min}$ and $y_{i_2 + 1} \ge y_{\min}$ give $1 = a y_{\max} + d(y_{i_2 - 1} + y_{i_2 + 1}) \ge a y_{\max} + 2d y_{\min}$; furthermore, when $i_2 < i_1$, we have $1 \le i_2 - 1 < i_1$, so $y_{i_2 - 1} > y_{\min}$ by minimality of $i_1$, giving $1 > a y_{\max} + 2d y_{\min}$. Thus $a y_{\max} + 2d y_{\min} \le 1$ holds in all subcases, strictly whenever $i_2 < i_1$.
+\end{itemize}
+Since either $i_1 < i_2$ or $i_2 < i_1$, at least one of the two inequalities is strict, so
+\[
+  0 > (a y_{\max} + 2d y_{\min}) - (a y_{\min} + 2d y_{\max}) = (a - 2d)(y_{\max} - y_{\min}),
+\]
+contradicting $a - 2d \ge 0$ and $y_{\max} > y_{\min}$. Therefore $y_j \ge y_{\min} \ge 0$ for every $j \in [n]$.
+
+From $a y_1 + d y_2 = 1$ and $d y_2 \ge 0$ we obtain $a y_1 \le 1$. Moreover, $y_1 > 0$: if $y_1 = 0$, then row $1$ gives $d y_2 = 1$, and multiplying row $2$ of~\eqref{eq:rows} by $d$ (using $n \ge 3$ and $y_3 \ge 0$) gives
+\[
+  d = d\bigl(a y_2 + d(y_1 + y_3)\bigr) = a(d y_2) + d^2 y_3 = a + d^2 y_3 \ge a \ge 2d,
+\]
+contradicting $d \ge 1$. Hence $0 < 2d y_1 \le a y_1 \le 1$. Since $a + 2d - 1 \ge 3 > 0$, $2d \le a$, and $2a \le n$, we have
+\[
+  (a + 2d - 1)(2d y_1) \le a + 2d - 1 \le 2a - 1 \le n - 1 < n.
+\]
+Adding $2d y_1$ to both sides and using $n + 2d y_1 = (a + 2d)S$ gives $(a + 2d)(2d y_1) < (a + 2d)S$. Dividing by $a + 2d > 0$ yields $0 < |2d y_1| = 2d y_1 < S$.
+
+\emph{Case 2: $d < 0$; put $b := -d$ \textup{(}so $b \ge 1$ and $2b \le a \le n/2$\textup{)}.}
+First examine row $i_2$ of~\eqref{eq:rows}: if $i_2 = 1$, then $y_2 \le y_{\max}$ and $b y_{\max} > 0$ give $1 = a y_{\max} - b y_2 \ge (a - b)y_{\max} > (a - 2b)y_{\max}$; if $i_2 = n$, then $y_{n-1} \le y_{\max}$ and $b y_{\max} > 0$ give $1 = a y_{\max} - b y_{n-1} \ge (a - b)y_{\max} > (a - 2b)y_{\max}$; if $2 \le i_2 \le n - 1$, then $y_{i_2 - 1} \le y_{\max}$ and $y_{i_2 + 1} \le y_{\max}$ give $1 = a y_{\max} - b(y_{i_2 - 1} + y_{i_2 + 1}) \ge (a - 2b)y_{\max}$. Hence $(a - 2b)y_{\max} \le 1$ in all cases.
+
+Next, suppose for contradiction that $2 \le i_1 \le n - 1$. By minimality of $i_1$, we have $y_{i_1 - 1} > y_{\min}$ while $y_{i_1 + 1} \ge y_{\min}$, so $b > 0$ and row $i_1$ of~\eqref{eq:rows} give
+\[
+  1 = a y_{\min} - b(y_{i_1 - 1} + y_{i_1 + 1}) < (a - 2b)y_{\min}.
+\]
+If $y_{\min} \le 0$, then $a - 2b \ge 0$ implies $(a - 2b)y_{\min} \le 0 < 1$, a contradiction; if $y_{\min} > 0$, then $y_{\min} \le y_{\max}$ and $a - 2b \ge 0$ imply $(a - 2b)y_{\min} \le (a - 2b)y_{\max} \le 1$, again a contradiction. Thus $i_1 \in \{1, n\}$. Because $y_n = y_1$, we obtain $y_{\min} = y_{i_1} = y_1$, so $y_j \ge y_1$ for all $j \in [n]$.
+
+In row $1$, $y_2 \ge y_1$ and $b > 0$ give $1 = a y_1 - b y_2 \le (a - b)y_1$; since $a - b \ge b \ge 1 > 0$, this forces $y_1 > 0$. Summing $y_j \ge y_1$ over $j \in [n]$ gives $S = \sum_{j=1}^n y_j \ge n y_1$. Since $4b \le 2a \le n$ and $y_1 > 0$, we have $4b y_1 \le n y_1 \le S$, whence
+\[
+  0 < |2d y_1| = 2b y_1 \le \frac{1}{2} S < S.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Assume for contradiction that $(A_1, \dots, A_n)$ is an extremal $k$-uniform $(\ell_1, \ell_2)$-intersecting family of $n$ pairwise distinct subsets of $[n]$ with $n \ge 3$, $n \ne 5$, and $\ell_1 \ne \ell_2$. Put $a := k - \ell_2 \in \mathbb{Z}$ and $d := \ell_1 - \ell_2 \in \mathbb{Z} \setminus \{0\}$. By Lemma~\ref{lem:params}, we have $n \ge 4$, $a \ge 1$, and $2a \le n$. By Proposition~\ref{prop:large}, we cannot have $2|d| > a$; hence $2|d| \le a$, with $|d| \ge 1$ because $d$ is a nonzero integer.
+
+Applying Lemmas~\ref{lem:tridiag-sys} and~\ref{lem:trap} yields an integer $m_{\mathbb{Z}} = (a + 2d) - (k^2 - n\ell_2) \in \mathbb{Z}$ and a rational number $S > 0$ satisfying $m_{\mathbb{Z}} \cdot S = 2d y_1$ and $0 < |2d y_1| < S$. Taking absolute values gives $0 < |m_{\mathbb{Z}}| S = |2d y_1| < S$; dividing by $S > 0$ gives $0 < |m_{\mathbb{Z}}| < 1$, contradicting $m_{\mathbb{Z}} \in \mathbb{Z}$.
+\end{proof}
+
+\nocite{LeanRepo}
+\section*{Verification and Acknowledgments}
+AI tools alongside formal and computational checks were used in working out and verifying the results in this note. A complete Lean~4 formalization of Theorem~\ref{thm:main} (verified without \texttt{sorry} or non-standard axioms) is available at~\cite{LeanRepo}.
+
+\begin{thebibliography}{9}
+
+\bibitem{LeanRepo}
+L.~V.~H.~Le,
+\emph{Lean 4 formalization of the negative answer to Marmor's Question~5.1},\\
+\url{https://github.com/linh-math-proofs/marmor-path-intersecting-families}.
+
+\bibitem{Mar25}
+A.~Marmor,
+\emph{Tight lower bound for pattern avoidance and symmetric functions},
+Israel J.\ Math.\ \textbf{270} (2025), 337--356 (\texttt{doi:10.1007/s11856-025-2783-5}; \texttt{arXiv:2210.11858v2}).
+
+\end{thebibliography}
+
+\end{document}
