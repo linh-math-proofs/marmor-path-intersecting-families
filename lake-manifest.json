@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "huang_jafari",
+  "name": "marmor_path_intersecting_families",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }
