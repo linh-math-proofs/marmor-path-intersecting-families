@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "Extremal Uniform (_1, _2)-Intersecting Families Have _1 = _2 Unless n = 5"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "In *Tight lower bound for pattern avoidance and symmetric functions* (*Israel J.\\ Math.* 270, 2025, 337–356; arXiv:2210.11858v2, Section 5.1), Marmor proved that every k-uniform (_1, _2)-intersecting family of m distinct subsets of [n] satisfies m ≤ n (Theorem 1.7) and asked in Question 5.1 whether an extremal (m = n) uniform (_1, _2)-intersecting family with _1 ≠ _2 exists for n ≠ 5. We answer Question 5.1 in the negative by proving that for every integer n ≥ 3 with n ≠ 5, every extremal k-uniform (_1, _2)-intersecting family of n distinct subsets of [n] satisfies _1 = _2."
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/marmor-path-intersecting-families"
+date-released: "2026-12-11"
+keywords:
+  - "mathematics"
+references:
+  - type: article
+    title: "Source problem arXiv:2210.11858"
+    identifiers:
+      - type: other
+        value: "arXiv:2210.11858"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2210.11858"
