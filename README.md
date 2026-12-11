@@ -6,7 +6,7 @@
 
 In *Tight lower bound for pattern avoidance and symmetric functions* (*Israel J.\ Math.* 270, 2025, 337–356; arXiv:2210.11858v2, Section 5.1), Marmor proved that every $k$-uniform $(\ell_1, \ell_2)$-intersecting family of $m$ distinct subsets of $[n]$ satisfies $m \le n$ (Theorem 1.7) and asked in Question 5.1 whether an extremal ($m = n$) uniform $(\ell_1, \ell_2)$-intersecting family with $\ell_1 \ne \ell_2$ exists for $n \ne 5$. We answer Question 5.1 in the negative by proving that for every integer $n \ge 3$ with $n \ne 5$, every extremal $k$-uniform $(\ell_1, \ell_2)$-intersecting family of $n$ distinct subsets of $[n]$ satisfies $\ell_1 = \ell_2$.
 
-- **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom.
+- **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module.
 - **Versions.** Lean `v4.33.1` (`leanprover/lean4:v4.33.1`) and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`.
 - **Size.** 2 Lean modules (1,498 lines total).
 
@@ -18,12 +18,16 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 
 | check | result |
 |---|---|
-| Lean kernel build | Verified with `lake build` (`0` `sorry`, axioms: `propext`, `Classical.choice`, `Quot.sound`). |
-| Static anti-cheating scan | `files=2 violations=0` (comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, metaprogramming). |
+| Lean kernel build | PASS — verified with `lake build` (`0` `sorry` in proof modules; axioms: `propext`, `Classical.choice`, `Quot.sound`). |
+| Static anti-cheating scan | PASS (`files=2 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
 | GitHub Actions preflight | [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar Mechanical Preflight on `main`. |
-| Independent computational cross-check | [`scripts/verify_alt.py`](scripts/verify_alt.py) |
+| Companion computational sanity check | PASS — [`scripts/verify_alt.py`](scripts/verify_alt.py) (finite/numerical checks accompanying the paper proof, not a formal proof; Python 3 standard library only). |
 
 ## How to verify
+
+**Prerequisites:**
+- **Lean / elan:** Install [elan](https://github.com/leanprover/elan) (automatically selects `leanprover/lean4:v4.33.1` from `lean-toolchain`). Allow ~7 GB of disk space for the prebuilt Mathlib `.olean` cache.
+- **Python 3.10+:** Standard library only (no third-party packages required).
 
 ```bash
 git clone https://github.com/linh-math-proofs/marmor-path-intersecting-families
@@ -68,7 +72,7 @@ Citation metadata is also provided in [`CITATION.cff`](CITATION.cff):
 ```bibtex
 @misc{le_2026_marmor_path_intersecting_families,
   author       = {Linh V. H. Le},
-  title        = {Extremal Uniform (_1, _2)-Intersecting Families Have _1 = _2 Unless n = 5},
+  title        = {Extremal Uniform (ℓ_1, ℓ_2)-Intersecting Families Have ℓ_1 = ℓ_2 Unless n = 5},
   year         = {2026},
   url          = {https://github.com/linh-math-proofs/marmor-path-intersecting-families}
 }
